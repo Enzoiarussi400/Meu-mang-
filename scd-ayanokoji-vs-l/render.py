@@ -12,8 +12,7 @@ M=dict(
  a_intro=('c3.mp4',21.15,.68,.14,.09,.72,1.45,'A'), l_intro=('c5.mp4',.35,.6,.215,.350,.70,1.25,'L'),
  a_cat1=('i1.jpg',0,0,.0,.155,1.,.92,'A'), l_cat1=('c5.mp4',62.15,.9,.03,.350,.86,1.0,'L'),
  a_cat2=('c3.mp4',15.9,.9,.12,.03,.74,1.05,'A'), l_cat2=('c4.mp4',7.85,.7,.06,.0,.86,.86,'L'),
- a_win1a=('i2.jpg',0,0,0,.0,1.,1.1,'A'), a_win1b=('c2.mp4',4.2,.9,.155,.0,.79,1.35,'A'),
- a_win2a=('c3.mp4',28.35,.9,.12,.075,.385,1.35,'A'), a_win2b=('c3.mp4',49.5,.9,.375,.105,.365,1.15,'A'),
+ a_win1=('i2.jpg',0,0,0,.0,1.,1.1,'A'), a_win2=('c2.mp4',4.2,.9,.155,.0,.79,1.35,'A'),
  l_win1=('i4.jpg',0,0,.2,0,.8,.74,'L'), l_win2=('i3.jpg',0,0,.09,.03,.80,1.18,'L'),
  a_final=('c1.mp4',6.55,.95,.25,.0,.40,1.2,'A'))
 def grade(x,g,side):
@@ -96,10 +95,11 @@ def score(r):
 def frame(i):
     t=i/FPS;TF=DROP+32*BT
     if t<DROP:
-        im=split('a_intro','l_intro',t)*(1-.75*np.exp(-((yy-H/2-130)/75)**2)[...,None])
+        im=split('a_intro','l_intro',t)*(1-.75*np.exp(-((yy-H/2-130)/75)**2)[...,None])*(1-.55*np.exp(-((yy-H/2+118)/70)**2)[...,None])
         k=min(1,t/1.6);k=1-(1-k)**3
         put(im,"VERSUS",H/2,46,int(8+30*(1-k)),700,WHITE,.6)
-        put(im,"KIYOTAKA AYANOKOJI",H/2-118,60,int(3+16*(1-k)),900,RED,.8,min(1,max(0,(t-.3)/.5)))
+        put(im,"CLASSROOM OF THE ELITE  |  LN",H/2-94,25,5,700,WHITE,.2,min(1,max(0,(t-.55)/.5)))
+        put(im,"KIYOTAKA AYANOKOJI",H/2-150,60,int(3+16*(1-k)),900,RED,.8,min(1,max(0,(t-.3)/.5)))
         put(im,"L LAWLIET",H/2+112,60,int(3+16*(1-k)),900,ICE,.7,min(1,max(0,(t-.55)/.5)))
         put(im,"DEATH NOTE  |  CANON",H/2+168,25,5,700,WHITE,.2,min(1,max(0,(t-.8)/.5)))
         z=lambda s:(0,0,0,1.02+.05*s/DROP+.5*max(0,(s-DROP+.22)/.22)**3)
@@ -110,7 +110,7 @@ def frame(i):
             im=split('a_cat'+half,'l_cat'+half,u).copy();k=1-(1-min(1,u/.6))**3
             put(im,c,H/2,54,int(2+13*(1-k)),900,WHITE,.7);f=.62;e=.75
         else:
-            nm=f"{'a' if w=='A' else 'l'}_win{half}"+(('a' if r%2==0 else 'b') if w=='A' else '')
+            nm=f"{'a' if w=='A' else 'l'}_win{half}"
             Y=H*(.80 if nm=='l_win1' else .69);im=pic(nm,H,u)*VIG*shade(Y+30);col=RED if w=='A' else ICE
             fl=1. if u>.13 else (.35 if int(u*30)%2 else 1.)
             put(im,"KIYOTAKA AYANOKOJI" if w=='A' else "L LAWLIET",Y,60 if w=='A' else 72,3,900,col,.9,fl)
