@@ -123,7 +123,8 @@ def contour(ch,font,size):
         c=np.stack([np.convolve(np.r_[c[-4:,i],c[:,i],c[:4,i]],k,'valid') for i in(0,1)],1);o.append(c-[a.shape[1]/2,a.shape[0]/2])
     return o
 EMB={'A':contour('\u265A','/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',560),'L':contour('L',B+'fonts/unifrakturmaguntia.ttf',600)}
-def emblem(im,w,y,u,col,k=1.,sc=1.):
+ATF=ATT.copy();ATF[365:]=np.minimum(ATF[365:],ATT[365])      # final: base some atras do placar
+def emblem(im,w,y,u,col,k=1.,sc=1.,att=None):
     if w=='L':sc*=.84
     h=640;p=out((u-.05)/.42,2)
     if p<=0:return
@@ -132,13 +133,13 @@ def emblem(im,w,y,u,col,k=1.,sc=1.):
             n=max(2,int(len(c)*p));z=sc*s
             cv2.polylines(m,[np.int32((c[:n]*z+[W/2*s,h/2*s])*8)],p>=1,215,2,cv2.LINE_AA,3)
             if p<1:cv2.circle(m,tuple(int(v) for v in (c[n-1]*z+[W/2*s,h/2*s])),4,255,-1)
-    dyn(im,int(y-h/2),h,dr,col,.75*k,.85*k,att=ATT)
+    dyn(im,int(y-h/2),h,dr,col,.75*k,.85*k,att=ATT if att is None else att)
 AMB=lambda y:np.exp(-((xx-W/2)/470)**2-((yy-y)/290)**2)[...,None]
 AMBC={}
 def name(im,w,y,u,col,score=None,k=1.,extra=None):
     if y not in AMBC:AMBC[y]=AMB(y)
     A=AMBC[y];pul=1+.12*np.sin(u*23);im*=1-.62*A;im+=A*col*.20*k*pul
-    emblem(im,w,y-25,u,col,.85*k,1.1)
+    emblem(im,w,y-25,u,col,.85*k,1.1,ATF if extra else None)
     def dr(m,s):
         for i,(a,b,c,r,p,v) in enumerate(SH):
             sg=1 if a>0 else -1;e=out(u/.38,3);x=W/2+sg*(150+(abs(a)*300+60)*e*c+45*u*c);yq=200+b*(26+58*e)-18*u*c
