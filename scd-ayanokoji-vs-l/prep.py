@@ -11,6 +11,10 @@ def frames(name):
     for i in range(i1+1):                                   # leitura sequencial: indice exato
         ok,x=v.read();assert ok,(name,i)
         if i<i0:continue
+        if x0<0:
+            ih,iw=x.shape[:2];pd=int(round(-x0*iw));q=cv2.copyMakeBorder(x,0,0,pd,pd,cv2.BORDER_REFLECT_101);b=cv2.GaussianBlur(q,(0,0),14)
+            r=np.abs(np.arange(iw+2*pd)-(iw+2*pd)/2)-(iw/2-10);m=np.clip(r/22,0,1)[None,:,None];dk=1-.35*np.clip(r/pd,0,1)[None,:,None]
+            x=((q*(1-m)+b*m)*dk).astype('u1');cw=x.shape[1];F.append(x[int(y0*ih):int(y0*ih+cw*h/W)]);continue
         ih,iw=x.shape[:2];cw=w*iw;ch=cw*h/W;yy=y0*ih
         if yy+ch>ih:ch=ih-yy;c2=ch*W/h;xx=x0*iw+(cw-c2)/2;cw=c2
         else:xx=x0*iw
