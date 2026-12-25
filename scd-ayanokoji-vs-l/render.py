@@ -118,7 +118,7 @@ def frame(i):
         left=BT-u;hi=float((im[::8,::8].mean(-1)>.55).mean());e*=max(.22,1-2.1*hi)
         def fn(s,n=n,f=f,b=BT):
             dx,dy,ro=shake(s,n,f);p=max(0,s)/b;q=1-(1-min(1,p))**2
-            z=1.03+(.05*q if n%4<2 else .05*(1-q))+.10*f*np.exp(-max(0,s)/.07)
+            z=1.03+(.05*q if n%2==0 else .05*(1-q))+.10*f*np.exp(-max(0,s)/.07)
             o=max(0,(s-b+.05)/.05)**2;return dx,dy+(70*o if n%2 else 45*o),ro,z
         im=moved(im,fn,u,u<.26 or left<.06)
         g=np.exp(-u/.15);im=im*(1+e*g)+.10*e*g*(np.array(ICE[::-1],np.float32) if (n%2 and w=='L') else 1)
