@@ -6,7 +6,7 @@ from clips import M,nout
 cv2.setNumThreads(1)
 D='/tmp/claude-0/s/093883453277/scratchpad/ak/';FD='/tmp/claude-0/s/093883453277/scratchpad/fonts/'
 W,H,FPS=1080,1350,60;F4=np.float32;BT=.6005;T0=4.545;TF=T0+31*BT;TEND=25.6;N=int(TEND*FPS)
-R=[('intelligence quotient','L'),('emotional quotient','L'),('social quotient','A'),('adversity quotient','L'),('manipulation','L'),('deception','L'),('thinking','L'),('reasoning','L'),
+R=[('full-scale IQ','L'),('emotional intel','L'),('social intel','A'),('adversity quotient','L'),('manipulation','L'),('deception','L'),('thinking','L'),('reasoning','L'),
    ('planning','L'),('strategy','A'),('deduction','L'),('psychology','A'),('foresight','L'),('observation','L'),('adaptability','L')]
 HALF=8
 # cenas: (inicio, fim, tipo, rodada)
