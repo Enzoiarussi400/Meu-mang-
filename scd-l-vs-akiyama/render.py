@@ -109,7 +109,7 @@ def frame(i):
         l=moved(plate(k,r,int(u*60)),t,sc);L=[((R[r][0] if r<15 else 'overall'),'it',74,697,1.)]
     else:
         l=moved(plate(k,r,int(u*60)),t,sc);w=R[r][1];q=[x[1] for x in R[:r+1]]
-        L=[('“the genius swindler”' if w=='A' else '“the greatest detective”','it',80,820,1.),(f"Akiyama  {q.count('A')} - {q.count('L')}  L",'it',38,888,.72)]
+        L=[('“the liar king”' if w=='A' else '“the greatest detective”','it',80,820,1.),(f"Akiyama  {q.count('A')} - {q.count('L')}  L",'it',38,888,.72)]
     # foco: entra levemente desfocado, sai derretendo
     f=0. if k=='intro' else 9*np.exp(-u/.05)
     if f>.5:l=blur(l,f)
