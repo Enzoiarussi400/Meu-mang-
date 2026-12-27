@@ -130,7 +130,7 @@ def frame(i):
         if v+sv>3:tx=blur(tx,min(60,.35*v+.4*sv),.6+.04*v)
     sh=blur(tx,13);l=l*(1-.62*np.clip(sh*1.5,0,1));l=l+.34*blur(tx,17)
     l=l*(1-tx)+tx*.95
-    g=GR[(i//2)%8];l=l+g*(.011+.020*np.clip(l,0,.5))
+    g=GR[(i*3)%8];l=l+g*(.011+.020*np.clip(l,0,.5))
     rg=np.random.default_rng(i//3)                                   # poeira e risco de filme, raros
     if rg.random()<.30:l[:,int(rg.integers(60,W-60))]+=.10
     for _ in range(int(rg.integers(0,3))):cv2.circle(l,(int(rg.integers(0,W)),int(rg.integers(0,H))),1,.55,-1,cv2.LINE_AA)
