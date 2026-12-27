@@ -6,7 +6,7 @@ from clips import M,nout
 cv2.setNumThreads(1)
 D='/tmp/claude-0/s/093883453277/scratchpad/ak/';FD='/tmp/claude-0/s/093883453277/scratchpad/fonts/'
 W,H,FPS=1080,1350,60;F4=np.float32;BT=.6005;T0=4.545;TF=T0+31*BT;TEND=25.6;N=int(TEND*FPS)
-R=[('intelligence quotient','L'),('emotional quotient','L'),('social quotient','A'),('adversity quotient','L'),('manipulation','L'),('deception','L'),('critical thinking','L'),('reasoning','L'),
+R=[('intelligence quotient','L'),('emotional quotient','L'),('social quotient','A'),('adversity quotient','L'),('manipulation','L'),('deception','L'),('thinking','L'),('reasoning','L'),
    ('planning','L'),('strategy','A'),('deduction','L'),('psychology','A'),('foresight','L'),('observation','L'),('adaptability','L')]
 HALF=8
 # cenas: (inicio, fim, tipo, rodada)
@@ -41,14 +41,9 @@ def plate(kind,r,k):
     if n=='l_win1':                                                 # fundo ja e preto: afasta o rosto e some com a borda
         e=np.minimum(np.minimum(xx,W-1-xx),np.minimum(yy*1.5,H-1-yy))/90;g=cv2.warpAffine(g*np.clip(e,0,1)*np.clip((yy-88)/40,0,1),np.array([[.84,0,W*.08],[0,.84,H*.10]],F4),(W,H))
     return g*(1-.35*np.exp(-((yy-805)/110)**2))
-_f=None
-def finalplate():
-    global _f
-    if _f is None:
-        s=cv2.imread(D+'i/l_final_000.jpg').astype(F4)/255
-        red=np.clip((s[...,2]-np.maximum(s[...,0],s[...,1])-.10)/.22,0,1);red=blur(red,1.)
-        l=grade(s*255,1.05,.10,1.35)*(.40+.60*np.clip((1000-yy)/420,0,1));_f=(l*(1-red),np.clip(red*1.25,0,1))
-    return _f
+def finalplate(k):
+    l=grade(clip('l_final',k),1.0,.10,1.45);e=np.clip(1.25-np.hypot((xx-W*.5)/(W*.62),(yy-H*.36)/(H*.55)),.18,1)
+    return l*e*(.30+.70*np.clip((1080-yy)/380,0,1))
 # ---------- camera ----------
 def zoom(u,d,kind):
     """escala em log: entra desacelerando, deriva devagar e acelera na saida"""
@@ -103,9 +98,9 @@ def rain(t):
         cv2.line(o,(int(x*16),int(y*16)),(int((x+l*.05)*16),int((y+l)*16)),float(b),1,cv2.LINE_AA,4)
     return blur(cv2.resize(o,(W,H)).astype(F4)/255,.8)
 def frame(i):
-    t=(i+.5)/FPS;j=max(q for q,s in enumerate(SC) if s[0]<=t);sc=SC[j];a,b,k,r=sc;u,d=t-a,b-a;red=None
+    t=(i+.5)/FPS;j=max(q for q,s in enumerate(SC) if s[0]<=t);sc=SC[j];a,b,k,r=sc;u,d=t-a,b-a
     if k=='final':
-        l,rd=finalplate();l=moved(l,t,sc);red=moved(rd,t,sc);l=l+rain(t)*.42*(1-.5*l)
+        l=moved(finalplate(int(u*60)),t,sc);l=l+rain(t)*.34*(1-.5*l)
         L=[('L LAWLIET','ab',148,1075,1.),("“the world's greatest detective”",'it',47,945,.88),('Low diff (+)','it',50,1138,.80),('13 - 3','it',36,1190,.55)]
     elif k=='intro':
         l=moved(plate(k,0,int(u*60)),t,sc)
@@ -143,7 +138,6 @@ def frame(i):
     S=lambda q:cv2.warpAffine(l,np.array([[1,0,q],[0,1,0]],F4),(W,H),borderMode=cv2.BORDER_REPLICATE)
     x=np.stack([S(-ca),l,S(ca)],-1);L0=np.clip(1-l,0,1)[...,None]
     x=x*np.array([1.03,.985,1.0],F4)+L0*L0*np.array([.020,.008,.012],F4)
-    if red is not None:q=(red*VIG*(1-tx))[...,None];x=x*(1-q)+q*np.array([.10,.08,.80],F4)
     x=x*sm((t-.15)/.6)*(1-sm((t-24.75)/.75))
     return np.clip(x*255+.5,0,255).astype(np.uint8)
 if __name__=='__main__':
