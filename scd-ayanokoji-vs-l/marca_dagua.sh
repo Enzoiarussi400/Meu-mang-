@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/093883453277/scratchpad
+ffmpeg -v error -y -f concat -safe 0 -i w/l.txt -i w/v84.mp4 -loop 1 -framerate 60 -i w/wm.png -filter_complex "[2:v]format=rgba,fade=t=in:st=0.5:d=0.7:alpha=1,fade=t=out:st=30.95:d=0.4:alpha=1[m];[0:v][m]overlay=0:1218:shortest=1,format=yuv420p[v];[1:a]atrim=0:31.36,afade=t=out:st=31.0:d=0.36,apad[a]" -map "[v]" -map "[a]" -t 31.6 -c:v libx264 -preset fast -crf 21 -maxrate 15M -bufsize 26M -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -movflags +faststart ayanokoji_vs_L_final.mp4
